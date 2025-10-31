@@ -3,6 +3,13 @@
 ## Visão Geral
 Software funcional de auditoria baseado em IA Generativa com banco de dados de grafos (Neo4j) e análise inteligente via Gemini. Transforma grandes volumes de dados em insights relevantes através de visualização interativa e agentes inteligentes.
 
+## 🚨 Caso de Demonstração: "O Fornecedor Fantasma"
+O sistema detecta automaticamente o esquema de fraude do funcionário **Ricardo Silva (EMP007)** que:
+- Criou fornecedor fictício **Tech Solutions Alpha (VEN999)**
+- Usa sua conta pessoal (1234567890) como beneficiária
+- Aprova pagamentos em horários suspeitos (madrugada)
+- Mantém valores abaixo de R$ 10.000 para evitar alçadas superiores
+
 ## 🚀 Funcionalidades Implementadas
 - **Banco de Dados de Grafos**: Neo4j para relacionamentos complexos
 - **IA Generativa**: Integração com Google Gemini para análises

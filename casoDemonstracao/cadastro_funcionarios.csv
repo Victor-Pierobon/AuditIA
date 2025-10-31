@@ -1,0 +1,20 @@
+employee_id,employee_name,department,is_approver,personal_bank_account
+EMP001,Alícia Ferreira,TI,False,UDEK825577
+EMP002,Léo Fogaça,Compras,True,NYHF983533
+EMP003,Sr. Arthur Miguel Machado,Financeiro,True,ZGNI502428
+EMP004,Gustavo Carvalho,TI,False,MCHB830126
+EMP005,Antônio Moraes,Compras,True,QVRM434228
+EMP006,Beatriz Lopes,Compras,False,BAUH280214
+EMP007,Ricardo Silva,Compras,True,1234567890
+EMP008,Laura Costela,RH,True,XKWP459786
+EMP009,Melina Pereira,RH,False,VLWJ349205
+EMP010,Dra. Maitê Ramos,Compras,False,JOCJ910006
+EMP011,Cauê Pinto,Financeiro,True,UMEM341965
+EMP012,Eloá Lima,TI,False,RUWA614907
+EMP013,Matheus Sousa,TI,True,WHPA465713
+EMP014,Sara Rodrigues,TI,False,HSDK284505
+EMP015,Igor Ferreira,TI,True,URMF866326
+EMP016,Igor Albuquerque,Compras,True,VCDV992139
+EMP017,Arthur Miguel Freitas,RH,False,RCCU143491
+EMP018,Breno Nascimento,Financeiro,False,GIDZ301770
+EMP019,Dr. Pedro Lucas Oliveira,Financeiro,False,ORQD252632

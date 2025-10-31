@@ -69,23 +69,29 @@ def dashboard():
 @app.route('/api/alertas')
 def get_alertas():
     try:
-        conn = sqlite3.connect('auditoria.db')
-        c = conn.cursor()
-        c.execute('''
-            SELECT t.id, t.cliente_id, c.nome, t.valor, t.moeda, t.tipo, t.risco, t.status
-            FROM transacoes t 
-            JOIN clientes c ON t.cliente_id = c.id 
-            WHERE t.risco IN ("Alto", "Médio") 
-            ORDER BY CASE t.risco WHEN "Alto" THEN 1 WHEN "Médio" THEN 2 ELSE 3 END
-        ''')
-        alertas = c.fetchall()
-        conn.close()
+        from fraud_case_analyzer import FraudCaseAnalyzer
         
-        return jsonify([{
-            't.id': a[0], 'c.id': a[1], 'c.nome': a[2],
-            't.valor': a[3], 't.moeda': a[4], 't.tipo': a[5], 
-            't.risco': a[6], 't.status': a[7]
-        } for a in alertas])
+        analyzer = FraudCaseAnalyzer()
+        analyzer.load_case_data()
+        fraud_data = analyzer.detect_fraud_pattern()
+        
+        if fraud_data["fraud_detected"]:
+            alertas = [{
+                'id': 'FRAUD_ALERT_001',
+                'tipo': 'FRAUDE DETECTADA',
+                'funcionario': fraud_data['funcionario_fraudador']['nome'],
+                'fornecedor': fraud_data['fornecedor_fantasma']['nome'],
+                'valor_total': fraud_data['evidencias']['valor_total_fraude'],
+                'transacoes': fraud_data['evidencias']['transacoes_fraudulentas'],
+                'risco': 'CRÍTICO',
+                'score': fraud_data['score_risco'],
+                'recomendacao': fraud_data['recomendacao'],
+                'detalhes': f"Conta compartilhada: {fraud_data['funcionario_fraudador']['conta_pessoal']}"
+            }]
+        else:
+            alertas = []
+        
+        return jsonify(alertas)
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
@@ -138,87 +144,20 @@ def upload_dados():
 @app.route('/api/grafo')
 def get_grafo():
     try:
-        # Carregar dados de múltiplas fontes
-        transacoes_df = pd.read_csv('enhanced_sample_data.csv')
-        kyc_df = pd.read_csv('clientes_kyc.csv')
-        compliance_df = pd.read_csv('compliance_alerts.csv')
-        listas_df = pd.read_csv('listas_restritivas.csv')
-        comportamento_df = pd.read_csv('dados_comportamentais.csv')
+        from enhanced_graph_analyzer import EnhancedGraphAnalyzer
         
-        nodes = []
-        edges = []
+        analyzer = EnhancedGraphAnalyzer()
+        analyzer.load_case_data()
         
-        # Criar nós enriquecidos com dados cruzados
-        for _, cliente in kyc_df.iterrows():
-            cliente_id = cliente['cliente_id']
-            
-            # Calcular score de risco baseado em múltiplas fontes
-            score_risco = 0
-            
-            # Verificar alertas ativos
-            alertas_ativos = compliance_df[
-                (compliance_df['cliente_id'] == cliente_id) & 
-                (compliance_df['status_alerta'] == 'Ativo')
-            ]
-            score_risco += len(alertas_ativos) * 20
-            
-            # Verificar se é PEP
-            if cliente['pep']:
-                score_risco += 25
-            
-            # Verificar transações suspeitas
-            transacoes_suspeitas = transacoes_df[
-                (transacoes_df['cliente_id'] == cliente_id) & 
-                (transacoes_df['status_transacao'] == 'Suspeita')
-            ]
-            score_risco += len(transacoes_suspeitas) * 15
-            
-            # Verificar em listas restritivas
-            em_lista = not listas_df[listas_df['cpf_cnpj'] == cliente['cpf_cnpj']].empty
-            if em_lista:
-                score_risco += 30
-            
-            # Verificar comportamento suspeito
-            comportamento_suspeito = comportamento_df[
-                (comportamento_df['cliente_id'] == cliente_id) & 
-                (comportamento_df['tipo_evento'].str.contains('Suspeito|Atípico', na=False))
-            ]
-            score_risco += len(comportamento_suspeito) * 10
-            
-            # Determinar nível de risco
-            if score_risco > 70:
-                nivel_risco = 'alto'
-            elif score_risco > 40:
-                nivel_risco = 'medio'
-            else:
-                nivel_risco = 'baixo'
-            
-            nodes.append({
-                'id': cliente_id,
-                'nome': cliente['nome_completo'],
-                'tipo': 'cliente',
-                'risco': nivel_risco,
-                'score': min(score_risco, 100),
-                'pep': cliente['pep'],
-                'alertas_ativos': len(alertas_ativos),
-                'em_lista_restritiva': em_lista,
-                'renda_declarada': cliente['renda_declarada']
-            })
+        # Verificar parâmetro para tipo de grafo
+        graph_type = request.args.get('type', 'fraud')
         
-        # Criar arestas das transações
-        for _, transacao in transacoes_df.iterrows():
-            edges.append({
-                'id': transacao['TRX_ID'],
-                'source': transacao['cliente_id'],
-                'target': transacao['conta_destino'],
-                'valor': transacao['valor_transacao'],
-                'tipo': transacao['tipo_transacao'],
-                'status': transacao['status_transacao'],
-                'risco': transacao['risco_transacao'],
-                'beneficiario': transacao['beneficiario_nome']
-            })
+        if graph_type == 'complete':
+            graph_data = analyzer.generate_complete_graph_data()
+        else:
+            graph_data = analyzer.get_fraud_only_graph()
         
-        return jsonify({'nodes': nodes, 'edges': edges})
+        return jsonify(graph_data)
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
@@ -255,75 +194,71 @@ def get_cliente(cliente_id):
 @app.route('/api/analyze', methods=['POST'])
 def analyze_with_ai():
     try:
-        conn = sqlite3.connect('auditoria.db')
-        c = conn.cursor()
+        from fraud_case_analyzer import FraudCaseAnalyzer
         
-        # Buscar padrões suspeitos
-        c.execute('''
-            SELECT c.id, c.nome, COUNT(t.id) as transacoes_alto_risco
-            FROM clientes c 
-            JOIN transacoes t ON c.id = t.cliente_id 
-            WHERE t.risco = "Alto" 
-            GROUP BY c.id, c.nome 
-            HAVING COUNT(t.id) > 1
-        ''')
-        patterns = c.fetchall()
+        analyzer = FraudCaseAnalyzer()
+        analyzer.load_case_data()
+        fraud_data = analyzer.detect_fraud_pattern()
         
-        # Buscar alertas
-        c.execute('SELECT * FROM transacoes WHERE risco IN ("Alto", "Médio") LIMIT 5')
-        alertas = c.fetchall()
-        
-        conn.close()
-        
-        # Preparar contexto para o Gemini
-        context = f"""
-        Análise de Auditoria - Dados Financeiros:
-        
-        Padrões Detectados:
-        - {len(patterns)} clientes com múltiplas transações de alto risco
-        
-        Alertas Ativos:
-        - {len(alertas)} transações suspeitas identificadas
-        
-        Como especialista em auditoria financeira, analise estes dados e forneça:
-        1. Principais riscos identificados
-        2. Recomendações de ação
-        3. Padrões suspeitos mais críticos
-        """
-        
-        try:
-            response = model.generate_content(context)
-            analysis_text = response.text
-        except Exception as gemini_error:
-            # Análise manual sem mostrar erro
-            high_risk_count = len([a for a in alertas if a[6] == 'Alto'])
-            analysis_text = f"""
-            📊 ANÁLISE DE RISCO - SISTEMA AUDITIA
+        if fraud_data["fraud_detected"]:
+            context = f"""
+            CASO DE FRAUDE DETECTADO - SISTEMA AUDITIA
             
-            🔴 PRINCIPAIS RISCOS IDENTIFICADOS:
-            • {high_risk_count} transações de alto risco detectadas
-            • {len(patterns)} clientes com padrões suspeitos
-            • Concentração de valores elevados em poucos clientes
+            Funcionário Fraudador: {fraud_data['funcionario_fraudador']['nome']} ({fraud_data['funcionario_fraudador']['id']})
+            Fornecedor Fantasma: {fraud_data['fornecedor_fantasma']['nome']} ({fraud_data['fornecedor_fantasma']['id']})
+            Conta Bancária Compartilhada: {fraud_data['funcionario_fraudador']['conta_pessoal']}
             
-            📝 RECOMENDAÇÕES DE AÇÃO:
-            1. Investigar imediatamente transações acima de R$ 50.000
-            2. Verificar documentação de transações internacionais
-            3. Analisar histórico dos clientes com múltiplas transações suspeitas
-            4. Implementar monitoramento contínuo para estes perfis
+            Evidências:
+            - {fraud_data['evidencias']['transacoes_fraudulentas']} transações fraudulentas
+            - Valor total: R$ {fraud_data['evidencias']['valor_total_fraude']:,.2f}
+            - {fraud_data['evidencias']['logs_noturnos']} aprovações em horários suspeitos
+            - Padrão: {fraud_data['evidencias']['padrao_valores']}
             
-            ⚠️ PADRÕES CRÍTICOS:
-            • Transações de câmbio em valores elevados
-            • Múltiplas operações do mesmo cliente em curto período
-            • Destinos para paraísos fiscais identificados
-            
-            🔍 STATUS: Requer ação imediata da equipe de compliance
+            Como especialista em auditoria, analise este caso de fraude e forneça recomendações detalhadas.
             """
-        
-        return jsonify({
-            'analysis': analysis_text,
-            'patterns_count': len(patterns),
-            'high_risk_alerts': len([a for a in alertas if a[6] == 'Alto'])
-        })
+            
+            try:
+                response = model.generate_content(context)
+                analysis_text = response.text
+            except Exception:
+                analysis_text = f"""
+                🚨 FRAUDE DETECTADA - AÇÃO IMEDIATA NECESSÁRIA
+                
+                🔴 RESUMO DO CASO:
+                • Funcionário: {fraud_data['funcionario_fraudador']['nome']} (Depto: {fraud_data['funcionario_fraudador']['departamento']})
+                • Fornecedor Fantasma: {fraud_data['fornecedor_fantasma']['nome']}
+                • Esquema: Conta bancária pessoal usada como beneficiária do fornecedor
+                
+                📊 EVIDÊNCIAS:
+                • {fraud_data['evidencias']['transacoes_fraudulentas']} transações fraudulentas
+                • Valor total desviado: R$ {fraud_data['evidencias']['valor_total_fraude']:,.2f}
+                • {fraud_data['evidencias']['logs_noturnos']} aprovações em horários suspeitos (madrugada)
+                • Valores mantidos abaixo de R$ 10.000 para evitar alçadas superiores
+                
+                ⚡ AÇÕES IMEDIATAS:
+                1. Bloquear imediatamente o funcionário {fraud_data['funcionario_fraudador']['id']}
+                2. Suspender pagamentos para fornecedor {fraud_data['fornecedor_fantasma']['id']}
+                3. Congelar conta bancária {fraud_data['funcionario_fraudador']['conta_pessoal']}
+                4. Iniciar investigação formal e comunicar às autoridades
+                5. Revisar todos os fornecedores cadastrados pelo funcionário
+                
+                🔍 SCORE DE RISCO: {fraud_data['score_risco']}/100 (CRÍTICO)
+                """
+            
+            return jsonify({
+                'analysis': analysis_text,
+                'fraud_detected': True,
+                'fraud_summary': fraud_data,
+                'patterns_count': 1,
+                'high_risk_alerts': 1
+            })
+        else:
+            return jsonify({
+                'analysis': 'Nenhuma fraude detectada no momento.',
+                'fraud_detected': False,
+                'patterns_count': 0,
+                'high_risk_alerts': 0
+            })
     
     except Exception as e:
         return jsonify({'error': str(e)}), 500

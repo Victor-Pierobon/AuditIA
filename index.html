@@ -6,6 +6,7 @@
     <title>AuditIA - Copiloto para Auditores</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 <body>
     <!-- Módulo 1: Dashboard (Cockpit do Auditor) -->
@@ -38,22 +39,7 @@
             <div class="dashboard-grid">
                 <div class="card alerts-section">
                     <h2><i class="fas fa-exclamation-triangle"></i> Alertas Críticos</h2>
-                    <div class="alert-item high-risk">
-                        <div class="alert-icon"><i class="fas fa-warning"></i></div>
-                        <div class="alert-content">
-                            <strong>Alto Risco Detectado</strong>
-                            <p>Transação TRX_00000082 - Cliente CLI_000012 - Câmbio 10.000 USD</p>
-                            <span class="alert-time">Há 5 minutos</span>
-                        </div>
-                    </div>
-                    <div class="alert-item medium-risk">
-                        <div class="alert-icon"><i class="fas fa-info-circle"></i></div>
-                        <div class="alert-content">
-                            <strong>Padrão Suspeito</strong>
-                            <p>Múltiplas transações de alto risco - CLI_000012 e CLI_000010</p>
-                            <span class="alert-time">Há 12 minutos</span>
-                        </div>
-                    </div>
+                    <!-- Alertas serão carregados dinamicamente -->
                 </div>
 
                 <div class="card audits-section">
@@ -287,6 +273,6 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="static/app.js"></script>
 </body>
 </html>
