@@ -1,0 +1,32 @@
+// 1. DETECTAR LAVAGEM CIRCULAR
+MATCH path = (a:Cliente)-[:TRANSFERIU]->(b:Cliente)-[:TRANSFERIU]->(c:Cliente)-[:TRANSFERIU]->(a)
+WHERE a <> b AND b <> c AND c <> a
+RETURN path, 
+       a.nome as origem, 
+       b.nome as intermediario, 
+       c.nome as final
+
+// 2. DETECTAR ESTRUTURAÇÃO (SMURFING)
+MATCH (c:Cliente)-[t:TRANSFERIU]->(dest)
+WHERE t.valor < 10000
+WITH c, count(t) as num_transacoes, sum(t.valor) as total_valor
+WHERE num_transacoes > 5 AND total_valor > 50000
+RETURN c.nome, num_transacoes, total_valor
+
+// 3. DETECTAR CONCENTRAÇÃO SUSPEITA
+MATCH (origem)-[t:TRANSFERIU]->(destino:Cliente)
+WITH destino, count(distinct origem) as num_origens, sum(t.valor) as total_recebido
+WHERE num_origens > 3 AND total_recebido > 100000
+RETURN destino.nome, num_origens, total_recebido
+
+// 4. DETECTAR TRANSAÇÕES EM HORÁRIOS SUSPEITOS
+MATCH (c:Cliente)-[t:TRANSFERIU]->(dest)
+WHERE t.hora < '06:00:00' OR t.hora > '23:00:00'
+RETURN c.nome, t.hora, t.valor, dest.nome
+
+// 5. DETECTAR VELOCIDADE ANÔMALA
+MATCH (c:Cliente)-[t1:TRANSFERIU]->(d1), (c)-[t2:TRANSFERIU]->(d2)
+WHERE t1.data_transacao = t2.data_transacao 
+  AND duration.between(datetime(t1.timestamp), datetime(t2.timestamp)).minutes < 5
+  AND t1.valor > 50000 AND t2.valor > 50000
+RETURN c.nome, t1.timestamp, t2.timestamp, t1.valor, t2.valor

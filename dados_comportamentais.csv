@@ -1,0 +1,11 @@
+cliente_id,data_evento,tipo_evento,canal_acesso,ip_origem,dispositivo,localizacao,horario_acesso,duracao_sessao,num_tentativas_login,acao_realizada,valor_envolvido
+CLI_004,2024-01-16,Login Suspeito,Internet Banking,10.0.0.1,Desktop,São Paulo - SP,02:15:00,45,1,Múltiplas Transferências,28500
+CLI_004,2024-01-16,Transação Rápida,Mobile App,10.0.0.1,Mobile,São Paulo - SP,02:17:00,2,1,PIX,9800
+CLI_008,2024-01-17,Acesso Noturno,Internet Banking,203.0.113.1,Desktop,São Paulo - SP,23:45:00,15,1,Câmbio Internacional,92000
+CLI_008,2024-01-17,Mudança Padrão,Internet Banking,203.0.113.1,Desktop,São Paulo - SP,23:47:00,3,1,Segunda Transação,47000
+CLI_013,2024-01-19,Horário Atípico,Mobile App,192.0.2.1,Desktop,Rio de Janeiro - RJ,03:30:00,8,3,TED Alto Valor,150000
+CLI_016,2024-01-20,Velocidade Alta,Internet Banking,172.16.1.1,Desktop,Belo Horizonte - MG,16:45:00,5,1,Transferência Empresarial,120000
+CLI_020,2024-01-22,Acesso Internacional,VPN,198.51.100.20,Mobile,Localização Mascarada,18:30:00,20,2,Câmbio USD,75000
+CLI_001,2024-01-15,Padrão Normal,Mobile App,192.168.1.1,Mobile,São Paulo - SP,14:30:00,10,1,PIX Rotineiro,15000
+CLI_002,2024-01-15,Padrão Normal,Internet Banking,192.168.1.2,Desktop,São Paulo - SP,14:35:00,12,1,TED Rotineira,14500
+CLI_999,2024-01-01,Primeiro Acesso,Internet Banking,192.0.2.100,Desktop,Panamá,12:00:00,60,5,Configuração Conta,0

@@ -1,0 +1,6 @@
+TRX_ID,cliente_id,cliente_nome,valor_transacao,moeda,tipo_transacao,status_transacao,risco_transacao,data_transacao
+TRX_00000085,CLI_000015,Carlos Oliveira,75000,BRL,PIX,Suspeita,Alto,2024-01-16
+TRX_00000086,CLI_000016,Fernanda Lima,25000,BRL,TED,Pendente,Médio,2024-01-16
+TRX_00000087,CLI_000017,Roberto Santos,120000,USD,Câmbio,Suspeita,Alto,2024-01-16
+TRX_00000088,CLI_000012,João Silva,5000,BRL,PIX,Aprovada,Baixo,2024-01-15
+TRX_00000089,CLI_000018,Maria Santos,85000,BRL,DOC,Suspeita,Alto,2024-01-15

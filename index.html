@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuditIA - Copiloto para Auditores</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Módulo 1: Dashboard (Cockpit do Auditor) -->
+    <div id="dashboard" class="module active">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>AuditIA</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active">Dashboard</a>
+                <a href="#" class="nav-link">Auditorias</a>
+                <a href="#" class="nav-link">Configurações</a>
+            </div>
+            <div class="nav-user">
+                <i class="fas fa-user-circle"></i>
+                <span>Auditor Silva</span>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            <div class="dashboard-header">
+                <h1>Cockpit do Auditor</h1>
+                <button class="btn-primary" id="startAudit">
+                    <i class="fas fa-plus"></i>
+                    Iniciar Nova Auditoria / Carregar Dados
+                </button>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card alerts-section">
+                    <h2><i class="fas fa-exclamation-triangle"></i> Alertas Críticos</h2>
+                    <div class="alert-item high-risk">
+                        <div class="alert-icon"><i class="fas fa-warning"></i></div>
+                        <div class="alert-content">
+                            <strong>Alto Risco Detectado</strong>
+                            <p>Transação TRX_00000082 - Cliente CLI_000012 - Câmbio 10.000 USD</p>
+                            <span class="alert-time">Há 5 minutos</span>
+                        </div>
+                    </div>
+                    <div class="alert-item medium-risk">
+                        <div class="alert-icon"><i class="fas fa-info-circle"></i></div>
+                        <div class="alert-content">
+                            <strong>Padrão Suspeito</strong>
+                            <p>Múltiplas transações de alto risco - CLI_000012 e CLI_000010</p>
+                            <span class="alert-time">Há 12 minutos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card audits-section">
+                    <h2><i class="fas fa-tasks"></i> Auditorias Ativas</h2>
+                    <div class="audit-card">
+                        <div class="audit-header">
+                            <h3>Auditoria Banco Global Tech</h3>
+                            <span class="status-badge in-progress">Em Andamento</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                        <p>75% concluído - 1.250 transações analisadas</p>
+                    </div>
+                    <div class="audit-card">
+                        <div class="audit-header">
+                            <h3>Auditoria FinTech Solutions</h3>
+                            <span class="status-badge completed">Concluída</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%"></div>
+                        </div>
+                        <p>100% concluído - 890 transações analisadas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Módulo 2: Ingestão de Dados (Agente Anti-Caos) -->
+    <div id="ingestion" class="module">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>AuditIA</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link" onclick="showModule('dashboard')">Dashboard</a>
+                <a href="#" class="nav-link active">Nova Auditoria</a>
+                <a href="#" class="nav-link">Configurações</a>
+            </div>
+        </nav>
+
+        <div class="ingestion-content">
+            <div class="ingestion-header">
+                <h1><i class="fas fa-robot"></i> Agente Anti-Caos</h1>
+                <p>Carregue seus dados para validação e limpeza automática</p>
+            </div>
+
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Arraste e solte seus arquivos aqui</h3>
+                    <p>Ou clique para selecionar arquivos (CSV, Excel, JSON)</p>
+                    <input type="file" id="fileInput" multiple accept=".csv,.xlsx,.json">
+                </div>
+            </div>
+
+            <div class="processing-section" id="processingSection" style="display: none;">
+                <div class="processing-card">
+                    <h3><i class="fas fa-cog fa-spin"></i> Processando dados...</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p id="processingStatus">Validando integridade dos dados...</p>
+                </div>
+            </div>
+
+            <div class="validation-report" id="validationReport" style="display: none;">
+                <div class="report-card">
+                    <h3><i class="fas fa-check-circle"></i> Relatório de Validação</h3>
+                    <div class="report-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">1.250</span>
+                            <span class="stat-label">Transações carregadas</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">2</span>
+                            <span class="stat-label">Inconsistências corrigidas</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">0</span>
+                            <span class="stat-label">Duplicatas removidas</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="confirmAnalysis">
+                        <i class="fas fa-arrow-right"></i>
+                        Confirmar e Iniciar Análise
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Módulo 3: AuditGraph (Tela Principal de Análise) -->
+    <div id="auditgraph" class="module">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>AuditIA</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link" onclick="showModule('dashboard')">Dashboard</a>
+                <a href="#" class="nav-link active">AuditGraph</a>
+                <a href="#" class="nav-link">Configurações</a>
+            </div>
+        </nav>
+
+        <div class="auditgraph-layout">
+            <!-- Painel de Filtros (Lateral Esquerda) -->
+            <div class="filters-panel">
+                <h3><i class="fas fa-filter"></i> Filtros</h3>
+                
+                <div class="filter-group">
+                    <label>Tipo de Transação</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" checked> PIX</label>
+                        <label><input type="checkbox" checked> TED</label>
+                        <label><input type="checkbox" checked> DOC</label>
+                        <label><input type="checkbox" checked> Câmbio</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label>Nível de Risco</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" checked> Alto</label>
+                        <label><input type="checkbox" checked> Médio</label>
+                        <label><input type="checkbox" checked> Baixo</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label>Status</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" checked> Suspeita</label>
+                        <label><input type="checkbox" checked> Aprovada</label>
+                        <label><input type="checkbox" checked> Pendente</label>
+                    </div>
+                </div>
+
+                <button class="btn-secondary">Aplicar Filtros</button>
+            </div>
+
+            <!-- Canvas Principal de Visualização -->
+            <div class="graph-canvas">
+                <div class="graph-controls">
+                    <button class="control-btn"><i class="fas fa-search-plus"></i></button>
+                    <button class="control-btn"><i class="fas fa-search-minus"></i></button>
+                    <button class="control-btn"><i class="fas fa-expand"></i></button>
+                </div>
+                <svg id="graphSvg" width="100%" height="100%">
+                    <!-- Nós (Clientes) -->
+                    <circle cx="200" cy="150" r="20" class="node client-node" data-id="CLI_000018" onclick="selectNode(this)"/>
+                    <text x="200" y="155" class="node-label">CLI_000018</text>
+                    
+                    <circle cx="400" cy="200" r="20" class="node client-node" data-id="CLI_000012" onclick="selectNode(this)"/>
+                    <text x="400" y="205" class="node-label">CLI_000012</text>
+                    
+                    <circle cx="600" cy="150" r="20" class="node client-node" data-id="CLI_000010" onclick="selectNode(this)"/>
+                    <text x="600" y="155" class="node-label">CLI_000010</text>
+                    
+                    <!-- Nós (Bancos) -->
+                    <rect x="350" y="350" width="100" height="40" class="node bank-node" data-id="BANK_001" onclick="selectNode(this)"/>
+                    <text x="400" y="375" class="node-label">Banco Global</text>
+                    
+                    <!-- Arestas (Transações) -->
+                    <line x1="200" y1="150" x2="400" y2="200" class="edge high-risk" data-transaction="TRX_00000082"/>
+                    <line x1="400" y1="200" x2="600" y2="150" class="edge medium-risk" data-transaction="TRX_00000083"/>
+                    <line x1="400" y1="220" x2="400" y2="350" class="edge low-risk" data-transaction="TRX_00000084"/>
+                </svg>
+            </div>
+
+            <!-- Painel de Informações (Contextual) -->
+            <div class="info-panel">
+                <div id="nodeInfo" style="display: none;">
+                    <h3 id="nodeTitle">Informações do Nó</h3>
+                    <div id="nodeDetails"></div>
+                    <div class="transactions-list">
+                        <h4>Transações Relacionadas</h4>
+                        <div id="transactionsList"></div>
+                    </div>
+                </div>
+                <div id="defaultInfo">
+                    <h3><i class="fas fa-info-circle"></i> Informações</h3>
+                    <p>Clique em um nó ou aresta para ver detalhes</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Módulo 4: Painel de Análise (Agente Analista de Risco) -->
+        <div class="analysis-panel">
+            <div class="analysis-tabs">
+                <button class="tab-btn active" onclick="showTab('alerts')">Alertas</button>
+                <button class="tab-btn" onclick="showTab('chat')">Copiloto</button>
+            </div>
+            
+            <div id="alertsTab" class="tab-content active">
+                <div class="alerts-feed">
+                    <div class="alert-item high-risk" onclick="highlightTransaction('TRX_00000082')">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>
+                            <strong>Alerta de Alto Risco</strong>
+                            <p>Transação TRX_00000082 (Cliente CLI_000012) - Câmbio de 10.000 USD em Tokyo, status 'Suspeita'</p>
+                        </div>
+                    </div>
+                    <div class="alert-item medium-risk">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <strong>Padrão Detectado</strong>
+                            <p>Múltiplas transações de 'alto risco' para os clientes CLI_000012 e CLI_000010</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="chatTab" class="tab-content">
+                <div class="chat-container">
+                    <div class="chat-messages">
+                        <div class="message bot-message">
+                            <i class="fas fa-robot"></i>
+                            <p>Olá! Sou o Agente Analista de Risco. Como posso ajudá-lo?</p>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Pergunte ao Agente Analista... Ex: 'Liste todas as transações suspeitas acima de R$ 50.000'">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

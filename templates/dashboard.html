@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuditIA - Copiloto para Auditores</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div id="dashboard" class="module active">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>AuditIA</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active">Dashboard</a>
+                <a href="#" class="nav-link">Auditorias</a>
+                <a href="#" class="nav-link">Configurações</a>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            <div class="dashboard-header">
+                <h1>Cockpit do Auditor</h1>
+                <button class="btn-primary" id="startAudit">
+                    <i class="fas fa-plus"></i>
+                    Iniciar Nova Auditoria
+                </button>
+                <button class="btn-secondary" id="analyzeBtn">
+                    <i class="fas fa-brain"></i>
+                    Análise IA
+                </button>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card alerts-section">
+                    <h2><i class="fas fa-exclamation-triangle"></i> Alertas Críticos</h2>
+                    <div id="alertsList">
+                        <div class="loading">Carregando alertas...</div>
+                    </div>
+                </div>
+
+                <div class="card graph-section">
+                    <h2><i class="fas fa-project-diagram"></i> AuditGraph</h2>
+                    <div id="miniGraph" style="height: 200px; background: #f8f9fa; border-radius: 8px; position: relative; cursor: pointer;" onclick="showGraphView()">
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
+                            <i class="fas fa-project-diagram" style="font-size: 3rem; color: #3498db;"></i>
+                            <p>Clique para visualizar o grafo completo</p>
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="viewGraph" style="margin-top: 1rem;" onclick="showGraphView()">
+                        <i class="fas fa-eye"></i>
+                        Visualizar Grafo
+                    </button>
+                </div>
+            </div>
+
+            <div class="card chat-section" style="margin-top: 2rem;">
+                <h2><i class="fas fa-robot"></i> Agente Analista de Risco</h2>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            <i class="fas fa-robot"></i>
+                            <p>Olá! Sou o Agente Analista de Risco. Como posso ajudá-lo?</p>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="Pergunte sobre transações suspeitas, padrões de risco...">
+                        <button id="sendChat"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Upload -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-robot"></i> Agente Anti-Caos</h2>
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Arraste arquivos CSV aqui</h3>
+                <p>Ou clique para selecionar</p>
+                <input type="file" id="fileInput" accept=".csv" style="display: none;">
+            </div>
+            <div id="uploadStatus" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p id="statusText">Processando...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Análise IA -->
+    <div id="analysisModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-brain"></i> Análise de IA - Gemini</h2>
+            <div id="analysisContent">
+                <div class="loading">Analisando dados com IA...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Visualização do Grafo -->
+    <div id="graphModal" class="modal">
+        <div class="modal-content" style="width: 90%; max-width: 1200px;">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-project-diagram"></i> AuditGraph - Visualização Completa</h2>
+            <div id="graphContainer" style="height: 500px; background: #f8f9fa; border-radius: 8px; position: relative;">
+                <div id="graphContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+    <script>
+        function showGraphView() {
+            openModal('graphModal');
+            loadGraphVisualization();
+        }
+    </script>
+</body>
+</html>

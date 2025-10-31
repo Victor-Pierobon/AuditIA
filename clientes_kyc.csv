@@ -1,0 +1,9 @@
+cliente_id,nome_completo,cpf_cnpj,data_nascimento,profissao,renda_declarada,pep,score_credito,data_cadastro,status_kyc,pais_residencia,endereco_completo,telefone,email,pessoa_politicamente_exposta,fonte_renda,patrimonio_declarado
+CLI_001,João Silva Santos,123.456.789-01,1985-03-15,Empresário,150000,false,750,2023-01-10,Aprovado,BR,"Rua das Flores 123, São Paulo",11999887766,joao@email.com,false,Empresa Própria,500000
+CLI_002,Maria Santos Oliveira,987.654.321-02,1978-07-22,Médica,200000,false,820,2023-02-15,Aprovado,BR,"Av. Paulista 456, São Paulo",11888776655,maria@email.com,false,Consultório Médico,800000
+CLI_004,Carlos Oliveira Lima,456.789.123-04,1982-11-08,Político,80000,true,650,2023-04-20,Pendente,BR,"Rua do Governo 789, Brasília",61777665544,carlos@email.com,true,Salário Público,300000
+CLI_008,Lucas Santos Ferreira,789.123.456-08,1990-05-12,Empresário,300000,false,720,2023-08-10,Aprovado,BR,"Av. Faria Lima 321, São Paulo",11666554433,lucas@email.com,false,Holding Empresarial,2000000
+CLI_013,Eduardo Martins Costa,321.654.987-13,1975-09-30,Advogado,250000,true,680,2023-12-05,Suspeito,BR,"Rua dos Advogados 654, Rio de Janeiro",21555443322,eduardo@email.com,true,Escritório Advocacia,1200000
+CLI_016,Camila Ferreira Silva,654.987.321-16,1988-12-03,Consultora,180000,false,780,2024-01-08,Aprovado,BR,"Rua das Consultorias 987, Belo Horizonte",31444332211,camila@email.com,false,Consultoria Internacional,600000
+CLI_020,Felipe Santos Rocha,147.258.369-20,1983-04-18,Trader,500000,false,690,2024-01-15,Pendente,BR,"Av. das Finanças 147, São Paulo",11333221100,felipe@email.com,false,Trading Financeiro,3000000
+CLI_999,Empresa Fantasma LTDA,12.345.678/0001-99,2020-01-01,Empresa,0,false,300,2024-01-01,Suspeito,PA,"Endereço Inexistente, Panamá",+507999888777,fantasma@offshore.pa,false,Não Declarada,0

@@ -1,0 +1,10 @@
+alert_id,cliente_id,tipo_alerta,descricao,data_alerta,status_alerta,score_risco,fonte_alerta,detalhes_adicionais
+ALT_001,CLI_004,Transação Atípica,Múltiplas transações pequenas em horário suspeito,2024-01-16,Ativo,85,Sistema AML,3 transações < 10k em 4 minutos
+ALT_002,CLI_008,PEP Relacionado,Cliente com conexões políticas realizou câmbio,2024-01-17,Investigando,75,Base PEP,Transações para paraíso fiscal
+ALT_003,CLI_013,Incompatibilidade Renda,Transação incompatível com renda declarada,2024-01-19,Ativo,90,Análise Patrimonial,R$ 150k vs renda R$ 250k/ano
+ALT_004,CLI_016,Velocidade Transacional,Transações muito rápidas e sequenciais,2024-01-20,Pendente,70,Monitor Tempo Real,Intervalo < 2 minutos
+ALT_005,CLI_020,Padrão Suspeito,Concentração de recebimentos de múltiplas fontes,2024-01-22,Ativo,80,Análise Comportamental,5+ origens diferentes
+ALT_006,CLI_999,Empresa Fantasma,Empresa sem atividade real movimentando valores,2024-01-01,Crítico,95,Validação Cadastral,Endereço inexistente
+ALT_007,CLI_001,Triangulação,Participação em esquema circular de transferências,2024-01-15,Investigando,88,Análise de Grafos,Ciclo A→B→C→A
+ALT_008,CLI_002,Triangulação,Participação em esquema circular de transferências,2024-01-15,Investigando,88,Análise de Grafos,Ciclo A→B→C→A
+ALT_009,CLI_003,Triangulação,Participação em esquema circular de transferências,2024-01-15,Investigando,88,Análise de Grafos,Ciclo A→B→C→A

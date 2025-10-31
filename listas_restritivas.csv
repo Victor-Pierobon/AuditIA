@@ -1,0 +1,10 @@
+lista_id,nome_entidade,cpf_cnpj,tipo_lista,motivo_inclusao,data_inclusao,status_ativo,pais_origem,observacoes
+LST_001,Carlos Oliveira Lima,456.789.123-04,PEP,Cargo político ativo,2023-04-20,true,BR,Deputado Federal - Comissão de Finanças
+LST_002,Eduardo Martins Costa,321.654.987-13,PEP,Ex-cargo público,2023-12-05,true,BR,Ex-Secretário Municipal de Finanças
+LST_003,Empresa Fantasma LTDA,12.345.678/0001-99,OFAC,Suspeita de lavagem,2024-01-01,true,PA,Empresa de fachada - Operação Lava Jato Internacional
+LST_004,Offshore Ltd,98.765.432/0001-88,FATF,Paraíso fiscal,2023-06-15,true,PA,Lista cinza FATF - Jurisdição de alto risco
+LST_005,Shell Corp,11.222.333/0001-77,Interpol,Organização criminosa,2023-08-20,true,PA,Investigação internacional - Tráfico de drogas
+LST_006,Trading Corp,55.666.777/0001-44,FinCEN,Suspeita financeira,2024-01-22,true,US,Relatório de atividade suspeita - FinCEN
+LST_007,Marcos Pereira Silva,888.999.111-22,PEP Relacionado,Familiar de PEP,2024-01-18,true,BR,Cônjuge de político - Conflito de interesse
+LST_008,Investimentos ABC,33.444.555/0001-66,COAF,Operação atípica,2024-01-19,true,BR,RIF - Relatório de Inteligência Financeira
+LST_009,Holding DEF,77.888.999/0001-33,CVM,Irregularidade mercado,2024-01-19,true,BR,Processo administrativo - Insider trading
